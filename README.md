@@ -1,36 +1,45 @@
 # code-to-paper-method
 
-把代码实现、训练流程、配置和你的口头说明，整理成论文里的 Method 部分。
+A skill for turning code implementations, training pipelines, configurations, and author notes into a paper-style **Method** section.
 
-## 适用场景
+## Overview
 
-- 你已经有代码、函数、训练脚本、配置或推理流程
-- 你想把工程实现改写成更像论文的方法描述
-- 你想得到更学术化的模块命名、贡献点包装和 Method 草稿
-- 你不想凭空虚构模块、实验或理论结论
+This skill helps convert engineering artifacts into academic method descriptions. It is designed for cases where you already have code, functions, training scripts, configs, or inference pipelines and want to rewrite them as a more formal Method section for an ML/CV/NLP paper.
 
-## 它会做什么
+It focuses on faithful abstraction rather than line-by-line code narration. It can help with academic module naming, contribution framing, and Method drafting without fabricating modules, experiments, theoretical claims, or results.
 
-输入代码与说明后，这个 Skill 会：
+## When to Use
 
-- 还原真实实现流程
-- 区分方法设计和普通工程细节
-- 提炼问题-机制-效果链条
-- 把工程命名改成更像论文的方法命名
-- 组织成 framework / components / objective / training / inference 叙事
-- 输出更像 ML/CV/NLP 论文的 Method 文案
-- 标出哪些强结论目前证据不足
+Use this skill when:
 
-## 工作原则
+- You already have code, functions, training scripts, configs, or inference procedures.
+- You want to rewrite an engineering implementation into a more academic method description.
+- You want more paper-friendly module names, contribution framing, and a Method draft.
+- You do not want to invent modules, experiments, or theoretical conclusions.
 
-- 只基于代码和你的描述，不编造模块、实验、理论或结果
-- 默认采用更强的论文包装，但不越界
-- 更关注方法抽象，不做逐行代码复述
-- 会主动审查哪些说法过强
+## What This Skill Does
 
-## 默认输出
+Given code and explanatory notes, this skill will:
 
-如果你不指定格式，通常会输出这些部分：
+- Reconstruct the actual implementation flow.
+- Distinguish method design from ordinary engineering details.
+- Extract the problem–mechanism–effect chain.
+- Rename engineering-oriented components with more paper-friendly names.
+- Organize the narrative into framework / components / objective / training / inference.
+- Produce Method-section text in the style of ML/CV/NLP papers.
+- Flag strong claims that are not sufficiently supported by the current evidence.
+
+## Working Principles
+
+- Rely only on the provided code and descriptions.
+- Do not fabricate modules, experiments, theory, or results.
+- Use stronger paper-style packaging by default, but do not cross the line into unsupported claims.
+- Focus on method abstraction rather than line-by-line code restatement.
+- Actively check whether any claims are too strong.
+
+## Default Output
+
+If no specific format is requested, the skill usually outputs:
 
 1. Method Positioning
 2. Core Problem
@@ -44,121 +53,122 @@
 10. Polished Method Section
 11. Risk Check
 
-## 推荐输入方式
+## Recommended Input Format
 
-建议按下面结构提供信息：
+It is recommended to provide information in the following structure:
 
 ```md
 # Project / Method Name
-方法名
+Method name
 
 # Research Task
-你要解决什么任务
+The task you want to solve
 
 # Problem I Want to Solve
-现有方法的问题
+Limitations of existing methods
 
 # Baseline / Reference Method
-你的基线是什么
+Your baseline
 
 # What I Changed
-你改了哪些机制
+Which mechanisms you changed
 
 # Core Code Files
-关键代码文件
+Key code files
 
 # Important Classes / Functions
-关键类和函数
+Key classes and functions
 
 # Model / Pipeline Flow
-整体流程
+Overall pipeline
 
 # Training Procedure
-训练方式、loss、stage、攻击或增强
+Training method, loss, stages, attacks, or augmentations
 
 # Inference / Testing Procedure
-测试时怎么跑
+How the method is run at test time
 
 # Important Signals / Variables
-关键变量含义
+Meaning of key variables
 
 # Why I Think This Matters
-你认为它为什么有效
+Why you believe the method is effective
 
 # What I Hope the Paper Emphasizes
-希望论文强调什么
+What you want the paper to emphasize
 
 # Style Preference
-例如：Strong paper packaging
+For example: Strong paper packaging
 
 # Things That Must Not Be Overstated
-哪些点不能夸大
+Points that must not be exaggerated
 
 # Output Request
-你想要哪些输出
+What output you want
 ```
 
-## 典型用法
+## Typical Usage
 
-### 1. 让它读代码后写 Method
+### 1. Read code and write the Method section
 
 ```md
-请基于这些文件帮我写论文方法部分：
+Please write the Method section of my paper based on these files:
 - src/pipeline/inverse_pipeline.py
 - src/models/unet_with_inversion_control.py
 - src/losses/attribution_loss.py
 - src/train/train_zinv.py
 
-目标：写得像 CVPR method section，但不要夸大 novelty。
+Goal: Make it read like a CVPR Method section, but do not overstate novelty.
 ```
 
-### 2. 让它做“代码到论文”的强包装
+### 2. Strong code-to-paper packaging
 
 ```md
-我已经实现好了方法，帮我把工程逻辑包装成论文方法。
-重点强调：robustness、prompt-independent inference、compatibility with baseline。
-不要虚构实验和理论。
+I have already implemented the method. Help me package the engineering logic into a paper-style method.
+
+Emphasize: robustness, prompt-independent inference, and compatibility with the baseline.
+Do not fabricate experiments or theory.
 ```
 
-### 3. 只做模块命名和贡献点
+### 3. Module naming and contributions only
 
 ```md
-下面是我的核心模块，请帮我：
-1. 改成 paper-friendly names
-2. 写 3 版 contributions
-3. 标出哪些 claim 容易过强
+Below are my core modules. Please:
+1. Rename them in a paper-friendly way
+2. Write 3 versions of the contributions
+3. Flag claims that may be too strong
 ```
 
-## 输出风格
+## Output Style
 
-- 偏学术论文表达
-- 默认比普通技术说明更像 paper writing
-- 默认比保守解释更会包装
-- 但不会把普通工程细节硬吹成新方法
+- Academic paper-style writing
+- More formal than a typical technical description by default
+- Stronger paper-style packaging than a conservative explanation by default
+- Does not inflate ordinary engineering details into novel method contributions
 
-## 两种工作模式
+## Working Modes
 
 ### Conservative Academic Abstraction
 
-更忠实，适合早期草稿。
+More faithful to the implementation. Suitable for early drafts.
 
 ### Enhanced Paper Packaging
 
-更强的论文包装、命名和贡献表达。
+Stronger paper-style packaging, naming, and contribution framing.
 
-默认使用 Enhanced Paper Packaging。
+The default mode is **Enhanced Paper Packaging**.
 
-## 不会做的事
+## What It Will Not Do
 
-- 编造不存在的模块
-- 编造实验结果
-- 编造理论证明
-- 把标准组件硬说成创新点
-- 在代码不支持时写过强结论
+- Fabricate non-existent modules
+- Fabricate experimental results
+- Fabricate theoretical proofs
+- Present standard components as novel contributions
+- Make strong claims unsupported by the code
 
-## 示例
+## Examples
 
-参考：
+See:
 
 - `examples/example_input.md`
 - `examples/example_output.md`
